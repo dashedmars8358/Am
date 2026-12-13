@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOT SYSTEM | Hacker Terminal</title>
+<style>
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:#030605;
+  color:#00ff66;
+  font-family:Consolas,monospace;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    rgba(0,255,80,.035) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  z-index:5;
+}
+
+header {
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #124a29;
+  background:#050b07;
+}
+
+.logo {
+  font-size:20px;
+  font-weight:bold;
+  text-shadow:0 0 12px #00ff66;
+}
+
+.status {color:#00ff66;font-size:12px}
+
+main {
+  max-width:950px;
+  margin:100px auto;
+  padding:25px;
+}
+
+h1 {
+  font-size:clamp(40px,8vw,85px);
+  letter-spacing:5px;
+  text-shadow:0 0 15px #00ff66;
+  animation:flicker 3s infinite;
+}
+
+.subtitle {
+  color:#65ad7e;
+  margin:15px 0 35px;
+  letter-spacing:3px;
+}
+
+.terminal {
+  background:#07110a;
+  border:1px solid #147a39;
+  border-radius:9px;
+  box-shadow:0 0 25px #00ff661a;
+  overflow:hidden;
+}
+
+.terminal-head {
+  padding:13px;
+  background:#102117;
+  color:#8affaa;
+  border-bottom:1px solid #17552e;
+}
+
+.terminal-body {padding:25px;line-height:2}
+
+.green {color:#00ff66}
+.dim {color:#719c7c}
+
+.cursor {
+  display:inline-block;
+  width:9px;
+  height:17px;
+  background:#00ff66;
+  vertical-align:middle;
+  animation:blink .8s infinite;
+}
+
+button {
+  background:transparent;
+  border:1px solid #00ff66;
+  color:#00ff66;
+  padding:12px 22px;
+  font-family:inherit;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  background:#00ff66;
+  color:#030605;
+  box-shadow:0 0 20px #00ff66;
+}
+
+.commands {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  margin-top:35px;
+}
+
+.card {
+  border:1px solid #14552c;
+  padding:22px;
+  background:#07110a;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:#00ff66;
+  transform:translateY(-4px);
+  box-shadow:0 0 15px #00ff6625;
+}
+
+.card h3 {margin-bottom:12px}
+.card p {color:#719c7c;font-size:13px;line-height:1.7}
+
+footer {
+  text-align:center;
+  padding:35px;
+  color:#497c58;
+  border-top:1px solid #124a29;
+  font-size:12px;
+}
+
+@keyframes blink {
+  50% {opacity:0}
+}
+
+@keyframes flicker {
+  0%,95%,100% {opacity:1}
+  96% {opacity:.5}
+  98% {opacity:.8}
+}
+
+@media(max-width:600px) {
+  main {margin:55px auto}
+  header {padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">[ ROOT_SYSTEM ]</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+  <h1>HACK THE<br>FUTURE<span class="green">_</span></h1>
+
+  <p class="subtitle">
+    WELCOME TO THE UNDERGROUND NETWORK
+  </p>
+
+  <section class="terminal">
+    <div class="terminal-head">
+      ● ● ● &nbsp; root@system: ~
+    </div>
+
+    <div class="terminal-body">
+      <p><span class="green">root@system:~$</span> whoami</p>
+      <p class="dim">You are inside the system.</p>
+
+      <p><span class="green">root@system:~$</span> status</p>
+      <p class="dim">Connection established.</p>
+
+      <p><span class="green">root@system:~$</span> access</p>
+      <p class="green">ACCESS GRANTED ✓</p>
+
+      <br>
+
+      <p><span class="green">root@system:~$</span>
+        <span id="typing"></span><span class="cursor"></span>
+      </p>
+
+      <br>
+      <button onclick="showMessage()">INITIALIZE SYSTEM</button>
+    </div>
+  </section>
+
+  <section class="commands">
+    <div class="card">
+      <h3>01 / ABOUT</h3>
+      <p>Explore the system and discover what's inside.</p>
+    </div>
+
+    <div class="card">
+      <h3>02 / PROJECTS</h3>
+      <p>Explore digital experiments and creations.</p>
+    </div>
+
+    <div class="card">
+      <h3>03 / GITHUB</h3>
+      <p>Access source code and open-source projects.</p>
+      <br>
+      <button onclick="window.open('https://github.com','_blank')">
+        OPEN GITHUB ↗
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>04 / CONTACT</h3>
+      <p>Establish a connection with the developer.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ROOT_SYSTEM © 2026 // ALL SYSTEMS OPERATIONAL
+</footer>
+
+<script>
+const messages = [
+  "Welcome to the network...",
+  "Exploring the digital universe...",
+  "Building something awesome...",
+  "Stay curious. Stay creative."
+];
+
+let messageIndex = 0;
+let charIndex = 0;
+
+function typeText() {
+  const current = messages[messageIndex];
+  document.getElementById("typing").textContent =
+    current.substring(0,charIndex++);
+
+  if(charIndex > current.length) {
+    setTimeout(() => {
+      charIndex = 0;
+      messageIndex = (messageIndex + 1) % messages.length;
+      typeText();
+    },1800);
+  } else {
+    setTimeout(typeText,65);
+  }
+}
+
+typeText();
+
+function showMessage() {
+  alert("SYSTEM INITIALIZED ✓ Welcome to ROOT SYSTEM.");
+}
+</script>
+
+</body>
+</html>
